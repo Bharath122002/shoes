@@ -126,7 +126,7 @@ function Home() {
           <div className="premium-shoe-shadow"></div>
 
           <img
-            src="https://d2f594itnhlick.cloudfront.net/media/mageplaza/blog/post/w/h/whatsapp_image_2023-06-23_at_12.20.11.jpeg"
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200"
             alt="SHOEZY featured sneaker"
           />
 

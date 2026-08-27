@@ -1,50 +1,98 @@
+import { Link } from "react-router-dom";
+
 function About() {
+  const benefits = [
+    {
+      number: "01",
+      icon: "✦",
+      title: "Quality First",
+      text: "We focus on comfortable, reliable and stylish footwear."
+    },
+    {
+      number: "02",
+      icon: "✦",
+      title: "Modern Style",
+      text: "Discover styles that keep your everyday look fresh."
+    },
+    {
+      number: "03",
+      icon: "✦",
+      title: "Easy Shopping",
+      text: "Simple browsing, secure checkout and easy returns."
+    }
+  ];
+
   return (
     <main className="about-page">
 
+      {/* HERO */}
+
       <section className="about-hero">
-        <p>ABOUT SHOEZY</p>
 
-        <h1>
-          We Believe Every Step
-          <span>Should Feel Good.</span>
-        </h1>
+        <div className="about-hero-content">
 
-        <p>
-          Shoezy brings together comfort,
-          quality and modern style to help
-          you find shoes that fit your lifestyle.
-        </p>
-      </section>
-
-
-      <section className="about-content">
-
-        <div className="about-image">
-
-          <img
-            src="https://images.unsplash.com/photo-1554130117-8e2c5f4a1a1f?auto=format&fit=crop&w=900&q=80"
-            alt="Shoe collection"
-          />
-
-        </div>
-
-
-        <div className="about-text">
-
-          <p className="small-title">
+          <span className="about-label">
             OUR STORY
-          </p>
+          </span>
 
-          <h2>
-            More Than Just Shoes
-          </h2>
+          <h1>
+            More Than
+            <br />
+            Just <em>Shoes.</em>
+          </h1>
 
           <p>
             Shoezy was created with a simple idea:
             finding great shoes should be easy,
             enjoyable and affordable.
           </p>
+
+          <Link
+            to="/shop"
+            className="about-button"
+          >
+            Explore Collection →
+          </Link>
+
+        </div>
+
+        <div className="about-image">
+
+          <img
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000"
+            alt="Shoe collection"
+          />
+
+          <div className="about-image-tag">
+            SHOEZY
+            <span>EST. 2026</span>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* STORY */}
+
+      <section className="about-story">
+
+        <div className="about-story-heading">
+
+          <span>
+            WHY SHOEZY
+          </span>
+
+          <h2>
+            Made For
+            <br />
+            Every <em>Step.</em>
+          </h2>
+
+        </div>
+
+
+        <div className="about-story-text">
 
           <p>
             From everyday sneakers to sports shoes,
@@ -53,95 +101,122 @@ function About() {
             matches your personality.
           </p>
 
-          <div className="about-features">
-
-            <div>
-              <strong>500+</strong>
-              <span>Styles</span>
-            </div>
-
-            <div>
-              <strong>10K+</strong>
-              <span>Happy Customers</span>
-            </div>
-
-            <div>
-              <strong>4.8★</strong>
-              <span>Average Rating</span>
-            </div>
-
-          </div>
+          <p>
+            Whether you're heading to work,
+            hitting the gym or simply going out
+            with friends, Shoezy is here to help
+            you step out with confidence.
+          </p>
 
         </div>
 
       </section>
 
 
-      <section className="about-values">
+      {/* STATS */}
 
-        <div className="section-heading">
+      <section className="about-stats">
 
-          <p>
-            WHY SHOEZY
-          </p>
+        <div>
+          <strong>500+</strong>
+          <span>Styles</span>
+        </div>
+
+        <div>
+          <strong>10K+</strong>
+          <span>Happy Customers</span>
+        </div>
+
+        <div>
+          <strong>4.8</strong>
+          <span>Average Rating</span>
+        </div>
+
+        <div>
+          <strong>24/7</strong>
+          <span>Customer Support</span>
+        </div>
+
+      </section>
+
+
+      {/* BENEFITS */}
+
+      <section className="about-benefits">
+
+        <div className="about-benefits-heading">
+
+          <span>
+            THE SHOEZY PROMISE
+          </span>
 
           <h2>
-            Made For Every Step
+            Why People
+            <br />
+            Choose <em>Us.</em>
           </h2>
 
         </div>
 
 
-        <div className="value-grid">
+        <div className="about-benefit-grid">
 
-          <div className="value-card">
+          {benefits.map((benefit) => (
 
-            <div>👟</div>
+            <div
+              className="about-benefit-card"
+              key={benefit.number}
+            >
 
-            <h3>
-              Quality First
-            </h3>
+              <div className="benefit-top">
 
-            <p>
-              We focus on comfortable and
-              reliable footwear.
-            </p>
+                <span>
+                  {benefit.number}
+                </span>
 
-          </div>
+                <b>
+                  {benefit.icon}
+                </b>
 
+              </div>
 
-          <div className="value-card">
+              <h3>
+                {benefit.title}
+              </h3>
 
-            <div>✨</div>
+              <p>
+                {benefit.text}
+              </p>
 
-            <h3>
-              Modern Style
-            </h3>
+            </div>
 
-            <p>
-              Discover styles that keep
-              your everyday look fresh.
-            </p>
-
-          </div>
-
-
-          <div className="value-card">
-
-            <div>🚚</div>
-
-            <h3>
-              Easy Shopping
-            </h3>
-
-            <p>
-              Simple browsing, secure
-              checkout and easy returns.
-            </p>
-
-          </div>
+          ))}
 
         </div>
+
+      </section>
+
+
+      {/* CTA */}
+
+      <section className="about-cta">
+
+        <span>
+          FIND YOUR NEXT PAIR
+        </span>
+
+        <h2>
+          Your Style.
+          <br />
+          Your <em>Step.</em>
+        </h2>
+
+        <Link
+          to="/shop"
+          className="about-cta-button"
+        >
+          Shop Shoezy →
+        </Link>
 
       </section>
 

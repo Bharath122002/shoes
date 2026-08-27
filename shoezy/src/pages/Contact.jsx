@@ -1,13 +1,7 @@
-import {
-  useRef,
-  useState
-} from "react";
-
+import { useRef, useState } from "react";
 
 function Contact() {
-
-  const nameInput = useRef(null);
-
+  const formRef = useRef(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -16,123 +10,58 @@ function Contact() {
     message: ""
   });
 
-
   const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
 
-
-  const [submitted, setSubmitted] =
-    useState(false);
-
-
-  const handleChange = (event) => {
-
-    const {
-      name,
-      value
-    } = event.target;
-
-
+  const handleChange = (e) => {
     setFormData({
       ...formData,
-      [name]: value
+      [e.target.name]: e.target.value
     });
-
 
     setErrors({
       ...errors,
-      [name]: ""
+      [e.target.name]: ""
     });
-
-
-    setSubmitted(false);
-
   };
-
 
   const validateForm = () => {
-
     const newErrors = {};
 
-
     if (!formData.name.trim()) {
-
-      newErrors.name =
-        "Please enter your name.";
-
+      newErrors.name = "Please enter your name";
     }
-
 
     if (!formData.email.trim()) {
-
-      newErrors.email =
-        "Please enter your email.";
-
+      newErrors.email = "Please enter your email";
     } else if (
-      !/\S+@\S+\.\S+/.test(
-        formData.email
-      )
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
     ) {
-
-      newErrors.email =
-        "Please enter a valid email.";
-
+      newErrors.email = "Enter a valid email address";
     }
-
 
     if (!formData.subject.trim()) {
-
-      newErrors.subject =
-        "Please enter a subject.";
-
+      newErrors.subject = "Please enter a subject";
     }
-
 
     if (!formData.message.trim()) {
-
-      newErrors.message =
-        "Please enter your message.";
-
-    } else if (
-      formData.message.trim().length < 10
-    ) {
-
-      newErrors.message =
-        "Message should contain at least 10 characters.";
-
+      newErrors.message = "Please enter your message";
     }
-
 
     return newErrors;
-
   };
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-  const handleSubmit = (event) => {
+    const validationErrors = validateForm();
 
-    event.preventDefault();
-
-
-    const validationErrors =
-      validateForm();
-
-
-    if (
-      Object.keys(
-        validationErrors
-      ).length > 0
-    ) {
-
-      setErrors(
-        validationErrors
-      );
-
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
       return;
-
     }
 
-
     setSubmitted(true);
-
 
     setFormData({
       name: "",
@@ -141,35 +70,43 @@ function Contact() {
       message: ""
     });
 
+    formRef.current?.reset();
 
-    nameInput.current.focus();
-
+    setTimeout(() => {
+      setSubmitted(false);
+    }, 5000);
   };
 
-
   return (
-
     <main className="contact-page">
 
-
-      {/* HEADER */}
+      {/* HERO */}
 
       <section className="contact-hero">
 
-        <p>
-          GET IN TOUCH
-        </p>
+        <div className="contact-hero-content">
 
-        <h1>
-          We'd Love To
-          <span>Hear From You.</span>
-        </h1>
+          <span>
+            GET IN TOUCH
+          </span>
 
-        <p>
-          Have a question about your order,
-          products or anything else?
-          Send us a message.
-        </p>
+          <h1>
+            Let's Talk
+            <br />
+            <em>Shoezy.</em>
+          </h1>
+
+          <p>
+            Have a question about your order,
+            products or anything else?
+            Our team is always happy to help.
+          </p>
+
+        </div>
+
+        <div className="contact-hero-number">
+          01
+        </div>
 
       </section>
 
@@ -178,65 +115,40 @@ function Contact() {
 
       <section className="contact-content">
 
-
-        {/* INFO */}
+        {/* LEFT */}
 
         <div className="contact-info">
 
-          <p className="small-title">
-            CONTACT US
-          </p>
+          <span className="contact-label">
+            CONTACT DETAILS
+          </span>
 
           <h2>
-            Let's Talk
+            We're here
+            <br />
+            to <em>help.</em>
           </h2>
 
           <p>
-            Our team is here to help you
-            with any questions or concerns.
+            Whether you need help finding the
+            right pair or have a question about
+            an existing order, reach out to us.
           </p>
 
 
           <div className="contact-details">
 
-
             <div className="contact-detail">
 
-              <div>
-                📞
+              <div className="contact-icon">
+                ✉
               </div>
 
               <div>
-
+                <span>Email</span>
                 <strong>
-                  Phone
-                </strong>
-
-                <span>
-                  +91 93914 06825
-                </span>
-
-              </div>
-
-            </div>
-
-
-            <div className="contact-detail">
-
-              <div>
-                ✉️
-              </div>
-
-              <div>
-
-                <strong>
-                  Email
-                </strong>
-
-                <span>
                   support@shoezy.com
-                </span>
-
+                </strong>
               </div>
 
             </div>
@@ -244,24 +156,34 @@ function Contact() {
 
             <div className="contact-detail">
 
-              <div>
-                📍
+              <div className="contact-icon">
+                ☎
               </div>
 
               <div>
-
+                <span>Phone</span>
                 <strong>
-                  Location
+                  +91 93914 06825
                 </strong>
-
-                <span>
-                  Hyderabad, India
-                </span>
-
               </div>
 
             </div>
 
+
+            <div className="contact-detail">
+
+              <div className="contact-icon">
+                ⌖
+              </div>
+
+              <div>
+                <span>Available</span>
+                <strong>
+                  Mon – Sat, 9 AM – 7 PM
+                </strong>
+              </div>
+
+            </div>
 
           </div>
 
@@ -272,164 +194,222 @@ function Contact() {
 
         <div className="contact-form-box">
 
-          {submitted && (
+          {submitted ? (
 
-            <div className="success-message">
+            <div className="contact-success">
 
-              ✓
+              <div className="success-icon">
+                ✓
+              </div>
 
-              <div>
+              <h3>
+                Message Sent!
+              </h3>
 
-                <strong>
-                  Message Sent!
-                </strong>
+              <p>
+                Thanks for reaching out.
+                Our team will get back to
+                you shortly.
+              </p>
 
-                <p>
-                  Thank you for contacting
-                  Shoezy. We'll get back to you soon.
-                </p>
+              <button
+                onClick={() =>
+                  setSubmitted(false)
+                }
+              >
+                Send Another Message
+              </button>
+
+            </div>
+
+          ) : (
+
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              noValidate
+            >
+
+              <div className="form-heading">
+
+                <span>
+                  SEND A MESSAGE
+                </span>
+
+                <h3>
+                  How can we help?
+                </h3>
 
               </div>
 
-            </div>
+
+              <div className="form-row">
+
+                <div className="form-group">
+
+                  <label>
+                    Your Name
+                  </label>
+
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    value={formData.name}
+                    onChange={handleChange}
+                  />
+
+                  {errors.name && (
+                    <small>
+                      {errors.name}
+                    </small>
+                  )}
+
+                </div>
+
+
+                <div className="form-group">
+
+                  <label>
+                    Email Address
+                  </label>
+
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                  />
+
+                  {errors.email && (
+                    <small>
+                      {errors.email}
+                    </small>
+                  )}
+
+                </div>
+
+              </div>
+
+
+              <div className="form-group">
+
+                <label>
+                  Subject
+                </label>
+
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="What can we help with?"
+                  value={formData.subject}
+                  onChange={handleChange}
+                />
+
+                {errors.subject && (
+                  <small>
+                    {errors.subject}
+                  </small>
+                )}
+
+              </div>
+
+
+              <div className="form-group">
+
+                <label>
+                  Message
+                </label>
+
+                <textarea
+                  name="message"
+                  rows="6"
+                  placeholder="Tell us how we can help..."
+                  value={formData.message}
+                  onChange={handleChange}
+                />
+
+                {errors.message && (
+                  <small>
+                    {errors.message}
+                  </small>
+                )}
+
+              </div>
+
+
+              <button
+                type="submit"
+                className="contact-submit"
+              >
+                Send Message
+                <span>→</span>
+              </button>
+
+            </form>
 
           )}
-
-
-          <form
-            onSubmit={handleSubmit}
-          >
-
-
-            {/* NAME */}
-
-            <div className="form-group">
-
-              <label>
-                Name
-              </label>
-
-              <input
-                ref={nameInput}
-                type="text"
-                name="name"
-                placeholder="Enter your name"
-                value={formData.name}
-                onChange={handleChange}
-              />
-
-              {errors.name && (
-
-                <small>
-                  {errors.name}
-                </small>
-
-              )}
-
-            </div>
-
-
-            {/* EMAIL */}
-
-            <div className="form-group">
-
-              <label>
-                Email
-              </label>
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Enter your email"
-                value={formData.email}
-                onChange={handleChange}
-              />
-
-              {errors.email && (
-
-                <small>
-                  {errors.email}
-                </small>
-
-              )}
-
-            </div>
-
-
-            {/* SUBJECT */}
-
-            <div className="form-group">
-
-              <label>
-                Subject
-              </label>
-
-              <input
-                type="text"
-                name="subject"
-                placeholder="What can we help with?"
-                value={formData.subject}
-                onChange={handleChange}
-              />
-
-              {errors.subject && (
-
-                <small>
-                  {errors.subject}
-                </small>
-
-              )}
-
-            </div>
-
-
-            {/* MESSAGE */}
-
-            <div className="form-group">
-
-              <label>
-                Message
-              </label>
-
-              <textarea
-                name="message"
-                rows="5"
-                placeholder="Write your message..."
-                value={formData.message}
-                onChange={handleChange}
-              />
-
-              {errors.message && (
-
-                <small>
-                  {errors.message}
-                </small>
-
-              )}
-
-            </div>
-
-
-            <button
-              type="submit"
-              className="contact-submit"
-            >
-              Send Message →
-            </button>
-
-
-          </form>
 
         </div>
 
       </section>
 
 
+      {/* FAQ STYLE SECTION */}
+
+      <section className="contact-bottom">
+
+        <span>
+          NEED QUICK HELP?
+        </span>
+
+        <h2>
+          We've got
+          <em> answers.</em>
+        </h2>
+
+        <div className="contact-help-grid">
+
+          <div>
+            <strong>
+              Order Support
+            </strong>
+
+            <p>
+              Need help tracking or
+              understanding your order?
+            </p>
+          </div>
+
+          <div>
+            <strong>
+              Product Questions
+            </strong>
+
+            <p>
+              Not sure which pair is right
+              for you? Ask our team.
+            </p>
+          </div>
+
+          <div>
+            <strong>
+              Returns & Exchanges
+            </strong>
+
+            <p>
+              We'll make your return
+              experience simple.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
     </main>
-
   );
-
 }
-
 
 export default Contact;

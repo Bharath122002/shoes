@@ -111,12 +111,12 @@ function Navbar() {
           className="cart-link"
         >
 
-          🛒
+          🛒 
 
 
           {cartCount > 0 && (
 
-            <span className="cart-count">
+            <span className="cart-count"> 
               {cartCount}
             </span>
 
